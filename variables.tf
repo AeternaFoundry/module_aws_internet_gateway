@@ -6,6 +6,10 @@ Optional:
     - tags
     - tags_all
     - vpc_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -13,6 +17,11 @@ EOT
     tags     = optional(map(string))
     tags_all = optional(map(string))
     vpc_id   = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
